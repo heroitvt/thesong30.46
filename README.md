@@ -1,16 +1,12 @@
-# thesong30.46
+# Châu Homestay 3D
 
-Mô hình 3D tương tác của phòng Deluxe tại Châu Homestay, dựng bằng React Three Fiber. Các góc nhìn có ảnh phòng và mặt bằng để đối chiếu. Trong góc **Trong WC**, có thể mở cánh tủ gương để xem các ngăn bên trong.
+- [Căn 30.46](https://heroitvt.github.io/thesong30.46/30.46/)
 
-[Xem bản 3D công khai trên GitHub Pages](https://heroitvt.github.io/thesong30.46/)
+Mỗi căn có mã nguồn, hình ảnh và `package.json` riêng trong thư mục mang số căn. Để thêm căn mới, tạo một thư mục cùng cấp với `30.46` và commit cả `package-lock.json` của căn đó. GitHub Actions sẽ build mỗi căn và xuất bản tại đường dẫn mang tên thư mục.
 
-## Chạy dự án
+## Chạy căn 30.46 trên máy
 
 ```sh
-npm ci
-npm run dev
+npm --prefix 30.46 ci
+npm --prefix 30.46 run dev
 ```
-
-Chạy `npm run build` để tạo bản xuất trong thư mục `dist`.
-
-Kích thước mô hình được ước lượng từ ảnh và mặt bằng tham khảo.

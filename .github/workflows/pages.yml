@@ -1,4 +1,4 @@
-name: Publish 3D room to GitHub Pages
+name: Publish 3D apartments to GitHub Pages
 
 on:
   push:
@@ -26,15 +26,24 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: '*/package-lock.json'
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         id: pages
-      - run: npm ci
-      - name: Build the 3D viewer
+      - name: Build the 3D apartments
         env:
-          PAGES_BASE: ${{ steps.pages.outputs.base_path || '/' }}
-        run: npm run build -- --base="$PAGES_BASE"
+          PAGES_BASE: ${{ steps.pages.outputs.base_path }}
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+          for lockfile in */package-lock.json; do
+            apartment="${lockfile%/package-lock.json}"
+            npm --prefix "$apartment" ci
+            npm --prefix "$apartment" run build -- --base="${PAGES_BASE%/}/$apartment/"
+            mkdir -p "_site/$apartment"
+            cp -a "$apartment/dist/." "_site/$apartment/"
+          done
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: dist
+          path: _site
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: deploy
